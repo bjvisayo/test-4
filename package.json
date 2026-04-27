@@ -1,0 +1,20 @@
+{
+    "name": "summitworks-business-website",
+    "version": "1.0.0",
+    "description": "A responsive business website ready to deploy on Railway.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "keywords": [
+        "business",
+        "website",
+        "railway",
+        "html",
+        "css",
+        "javascript"
+    ],
+    "author": "",
+    "license": "MIT"
+}
