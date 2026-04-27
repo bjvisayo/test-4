@@ -2,7 +2,10 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = process.env.PORT || 3000;
+const portFromEnvironment = Number.parseInt(process.env.PORT, 10);
+const PORT = Number.isInteger(portFromEnvironment) && portFromEnvironment > 0
+    ? portFromEnvironment
+    : 3000;
 const PUBLIC_DIR = __dirname;
 const PRIVATE_DIR = path.join(__dirname, "private");
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
@@ -139,6 +142,7 @@ const server = http.createServer((request, response) => {
     });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
+    console.log(`Admin credentials configured: ${ADMIN_USERNAME && ADMIN_PASSWORD ? "yes" : "no"}`);
 });
