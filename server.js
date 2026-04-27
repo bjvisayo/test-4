@@ -142,6 +142,12 @@ const server = http.createServer((request, response) => {
     });
 });
 
+server.on("error", (error) => {
+    console.error("Server failed to start:");
+    console.error(error);
+    process.exit(1);
+});
+
 server.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
     console.log(`Admin credentials configured: ${ADMIN_USERNAME && ADMIN_PASSWORD ? "yes" : "no"}`);
